@@ -1,10 +1,12 @@
 # Báo cáo sàng lọc ban đầu
 
-**Mốc dữ liệu:** 31/12/2026. Đây là bản tổng hợp từ các URL đã ghi trong repo; chưa phải lượt quét 100 doanh nghiệp sẽ chạy sau khi push.
+**Mốc dữ liệu:** 31/12/2026. Sau khi push code ban đầu, đã chạy kiểm tra URL trên đủ 100 mục tiêu và quét tĩnh các trang careers truy cập được.
 
 ## Phạm vi watchlist
 
-Watchlist có 100 nhà tuyển dụng mục tiêu. 70 trang career trả lời được trong lần kiểm tra URL; 70 URL được bật để scanner xoay vòng. Trả lời được chỉ xác nhận trang careers truy cập được, không xác nhận doanh nghiệp có việc phù hợp, còn nhận hồ sơ, ở Hà Nội hay cho làm part-time. Danh sách không phải bảng xếp hạng chính thức.
+Watchlist có 100 nhà tuyển dụng mục tiêu. Sau khi thử lại bằng các link careers được website phát hiện, 69 trang careers truy cập được, 14 URL chỉ xác nhận trang doanh nghiệp, 11 lỗi mạng/parse và 6 trả lỗi HTTP hoặc bị chặn. Trong 69 trang careers, 62 trả HTML đủ để quét và 7 lỗi HTTP khi quét; bộ lọc tìm liên kết có nhãn internship cùng tiêu đề Dev/AI nhưng không thấy liên kết nào phù hợp. Một số trang dùng JavaScript hoặc board riêng, nên kết quả này không chứng minh rằng các công ty không có tin tuyển.
+
+Trả lời được chỉ xác nhận trang careers truy cập được, không xác nhận doanh nghiệp có việc phù hợp, còn nhận hồ sơ, ở Hà Nội hay cho làm part-time. Danh sách không phải bảng xếp hạng chính thức. Chi tiết lần kiểm tra URL gần nhất nằm trong [`campaign/companies.csv`](../campaign/companies.csv).
 
 ## Các lead đã được sàng lọc
 
@@ -30,4 +32,4 @@ Các trường chi tiết, ngày kiểm chứng và nguồn nằm trong [`campai
 - VNPT đã được ứng viên báo là đã nộp hồ sơ; Viettel bị loại theo yêu cầu. Không gửi lặp hay mở rộng ngoài phạm vi Dev/AI.
 - Mọi CV và thư theo JD chỉ là bản nháp cần người dùng review. Luồng hiện tại không upload hoặc gửi hồ sơ.
 
-Sau khi code được push, chạy lượt quét 100 doanh nghiệp riêng bằng hướng dẫn trong [`USER_GUIDE.md`](USER_GUIDE.md). Lượt đó sẽ kiểm tra các trang careers theo batch nhỏ và ghi bằng chứng mới; sẽ không tự ứng tuyển.
+Lần quét 100 URL và 69 trang careers ở trên chỉ là lần tìm link công khai đầu tiên; không gửi hồ sơ. Các lượt nền sau dùng batch nhỏ theo cấu hình để cập nhật watchlist. Với trang JavaScript/board riêng, cần kiểm tra thủ công hoặc bổ sung adapter trước khi coi là đã tìm hết tin tuyển.

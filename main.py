@@ -32,8 +32,50 @@ console = Console()
 @app.command()
 def run(config: str = "config.yaml"):
     """Full pipeline: discover -> score -> tailor -> apply -> enrich."""
+    import yaml
+    cfg = yaml.safe_load(Path(config).read_text())
+    if cfg.get("applications", {}).get("mode") == "review_only":
+        from agent.review_pipeline import run as review_run
+        console.print(f"[green]Review report: {review_run(cfg)}[/green]")
+        return
     from agent.orchestrator import run as run_loop
     run_loop(config)
+
+
+@app.command()
+def review(config: str = "config.local.yaml", no_model: bool = False, skip_company_scan: bool = False):
+    """Create a local report and optional CV drafts; never open an application form."""
+    import yaml
+    from agent.review_pipeline import run as review_run
+    cfg = yaml.safe_load(Path(config).read_text())
+    report = review_run(cfg, no_model=no_model, skip_company_scan=skip_company_scan)
+    console.print(f"[green]Review report: {report.resolve()}[/green]")
+
+
+@app.command("add-job")
+def add_job(url: str, company: str, title: str, path: str = "campaign/opportunities.json"):
+    """Add a public job link for review. Unknown eligibility stays unknown."""
+    import hashlib
+    import json
+    from datetime import datetime, timezone
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    if parsed.scheme not in ("https", "http") or not parsed.hostname:
+        raise typer.BadParameter("Use a public http(s) job URL")
+    document = Path(path)
+    data = json.loads(document.read_text()) if document.exists() else {"jobs": []}
+    if any(item["url"].rstrip("/") == url.rstrip("/") for item in data["jobs"]):
+        console.print("[yellow]Job URL already tracked; no duplicate added.[/yellow]")
+        return
+    row = {"id": "manual_" + hashlib.sha256(url.encode()).hexdigest()[:16], "url": url,
+           "company": company, "title": title, "location": "", "description": "",
+           "employment_type": "unknown", "vacancy_status": "unknown", "source_kind": "employer",
+           "verified_on": datetime.now(timezone.utc).date().isoformat(),
+           "gaps": ["URL do người dùng thêm; cần kiểm tra JD, Hà Nội, thực tập và part-time"]}
+    data["jobs"].append(row)
+    document.parent.mkdir(parents=True, exist_ok=True)
+    document.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    console.print(f"[green]Added for review: {company} - {title}. No application sent.[/green]")
 
 
 @app.command()
@@ -98,6 +140,9 @@ def submit_ready(config: str = "config.yaml", auto: bool = False):
     from tailor.pdf_converter import md_to_pdf
 
     cfg = load_config(config)
+    if cfg.get("applications", {}).get("mode") == "review_only" or not cfg.get("applications", {}).get("allow_submit", False):
+        console.print("[red]Submission disabled: campaign is review-only. Review reports and request a separate approved submission step.[/red]")
+        raise typer.Exit(2)
     profile = cfg["profile"]
     apps_cfg = cfg.get("applications", {})
     f = cfg.get("filters", {})

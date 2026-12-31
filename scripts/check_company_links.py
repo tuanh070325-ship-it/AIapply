@@ -92,7 +92,7 @@ def main():
     out = [refreshed.get(row['company']) or existing[row['company']] for row in rows]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('w', newline='') as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(out[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(out[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(out)
     from collections import Counter
