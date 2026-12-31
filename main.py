@@ -483,17 +483,29 @@ def learn(url: str):
 
 
 @app.command()
-def doctor():
+def doctor(config: str = "config.local.yaml", check_model: bool = False):
     """Verify env + dependencies are correctly configured."""
     issues = []
     provider = os.getenv("LLM_PROVIDER", "anthropic")
-    required = (["LLM_BASE_URL", "LLM_MODEL"] if provider == "openai"
-                else ["ANTHROPIC_API_KEY"])
-    if provider not in ("openai", "anthropic"):
-        issues.append("LLM_PROVIDER must be openai or anthropic")
+    required = {"openai": ["LLM_BASE_URL", "LLM_MODEL"],
+                "opencode": ["LLM_MODEL"],
+                "anthropic": ["ANTHROPIC_API_KEY"]}.get(provider, [])
+    if provider not in ("opencode", "openai", "anthropic"):
+        issues.append("LLM_PROVIDER must be opencode, openai or anthropic")
+    if provider == "opencode":
+        try:
+            import subprocess
+            from agent.opencode_llm import executable, model_id
+            model_id(os.getenv("LLM_MODEL", ""))
+            version = subprocess.run([executable(), "--version"], capture_output=True,
+                                     text=True, timeout=10, check=True)
+            if not version.stdout.strip().startswith("opencode v2."):
+                issues.append("This adapter requires OpenCode v2")
+        except Exception as exc:
+            issues.append(f"OpenCode configuration: {type(exc).__name__}: {exc}")
     try:
         import yaml
-        cfg = yaml.safe_load(open("config.yaml"))
+        cfg = yaml.safe_load(Path(config).read_text())
         if cfg.get("enrichment", {}).get("enabled", True):
             required.append("APOLLO_API_KEY")
     except Exception:
@@ -511,7 +523,15 @@ def doctor():
         for i in issues:
             console.print(f"  • {i}")
         raise typer.Exit(1)
-    console.print("[green]All required env vars present.[/green]")
+    console.print(f"[green]Model configuration ready ({provider}).[/green]")
+    if check_model:
+        from agent.llm import chat
+        try:
+            answer = chat("Return only the requested short answer.", "Reply with OK.", max_tokens=256)
+        except Exception as exc:
+            console.print(f"[red]Model check failed: {exc}[/red]")
+            raise typer.Exit(1)
+        console.print(f"[green]Model returned text ({len(answer)} characters).[/green]")
 
 
 if __name__ == "__main__":

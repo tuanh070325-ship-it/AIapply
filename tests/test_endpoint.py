@@ -16,7 +16,8 @@ class EndpointTests(unittest.TestCase):
             **env,
         }, clear=True):
             with patch.object(llm.httpx, 'Client', side_effect=lambda **kw: client_type(transport=transport, **kw)):
-                return llm.chat.__wrapped__('system text', 'user text', max_tokens=42, model='cheap')
+                return llm._api_chat.__wrapped__('system text', 'user text', 42,
+                                                llm.cheap_model(), 'openai')
 
     def test_openai_endpoint_payload_and_auth(self):
         import json

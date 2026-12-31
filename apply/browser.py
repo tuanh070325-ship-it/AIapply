@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Optional
 from playwright.sync_api import sync_playwright, Page, BrowserContext
 from agent.llm import chat, extract_json
+from agent.opencode_llm import OpenCodeError
 from agent.models import Job, TailoredApplication
 
 log = logging.getLogger(__name__)
@@ -1106,6 +1107,8 @@ def submit_application(
                         else:
                             log.warning("QA selector missing from DOM: %s", sel)
                             needs_human.append(f"Selector gone — {sel}: {question}")
+                except OpenCodeError:
+                    raise
                 except Exception as e:
                     log.warning("QA fill failed for '%s': %s", question, e)
                     needs_human.append(f"{sel}: {question}")

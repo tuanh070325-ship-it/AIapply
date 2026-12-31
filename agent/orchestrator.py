@@ -7,6 +7,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 import yaml
+from agent.opencode_llm import OpenCodeError
 from agent.models import (Application, ApplicationStatus, FitScore, Job, JobSource,
                           TailoredApplication)
 from sources import greenhouse, lever, ashby, ycombinator, custom_pages, indeed, linkedin
@@ -202,6 +203,8 @@ def _advance_job(c, job: Job, fit: FitScore, cfg: dict, profile: dict,
         cover_path = cover_letter.write(resume_text, profile, job, out_dir)
     except Exception as e:
         db.set_status(c, Application(job=job, status=ApplicationStatus.FAILED, fit=fit, error=str(e)))
+        if isinstance(e, OpenCodeError):
+            raise
         return None
 
     tailored = TailoredApplication(
@@ -220,6 +223,8 @@ def _advance_job(c, job: Job, fit: FitScore, cfg: dict, profile: dict,
     except Exception as e:
         db.set_status(c, Application(job=job, status=ApplicationStatus.FAILED, fit=fit,
                                      tailored=tailored, error=str(e)))
+        if isinstance(e, OpenCodeError):
+            raise
         return None
 
     if result.submitted:
@@ -300,8 +305,11 @@ def run(cfg_path: str = "config.yaml") -> None:
                     continue
             inserted = db.upsert_job(c, job)
             if not inserted:
-                log.debug("Already seen %s @ %s, skipping", job.title, job.company)
-                continue
+                # A prior model failure can leave a discovered job unscored.
+                state = c.execute("SELECT status FROM applications WHERE job_id = ?", (job.id,)).fetchone()
+                if state is not None:
+                    log.debug("Already processed %s @ %s, skipping", job.title, job.company)
+                    continue
 
             ok, reason = passes_filters(job, cfg)
             if not ok:
@@ -310,6 +318,8 @@ def run(cfg_path: str = "config.yaml") -> None:
 
             try:
                 fit = fit_scorer.score(resume_text, profile, job)
+            except OpenCodeError:
+                raise
             except Exception as e:
                 log.warning("Fit scoring failed for %s/%s: %s", job.company, job.title, e)
                 continue

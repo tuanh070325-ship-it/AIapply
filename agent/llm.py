@@ -1,11 +1,4 @@
-"""Thin wrapper around Anthropic's API used everywhere we need an LLM.
-
-Model tiers:
-- DEFAULT_MODEL (Sonnet): used for resume tailoring + cover letters where quality matters
-- CHEAP_MODEL (Haiku): used for fit scoring + Q&A where 'good enough' is fine
-
-Haiku is ~10x cheaper than Sonnet, which matters when fit-scoring thousands of jobs.
-"""
+"""Model dispatcher: native OpenCode CLI, OpenAI-compatible API, or Anthropic."""
 
 from __future__ import annotations
 import json
@@ -45,7 +38,7 @@ def client() -> Anthropic:
 
 
 def default_model() -> str:
-    if os.getenv("LLM_PROVIDER", "anthropic") == "openai":
+    if os.getenv("LLM_PROVIDER", "anthropic") in ("openai", "opencode"):
         model = os.getenv("LLM_MODEL", "").strip()
         if not model:
             raise RuntimeError("LLM_MODEL is required for your endpoint")
@@ -54,15 +47,14 @@ def default_model() -> str:
 
 
 def cheap_model() -> str:
-    if os.getenv("LLM_PROVIDER", "anthropic") == "openai":
+    if os.getenv("LLM_PROVIDER", "anthropic") in ("openai", "opencode"):
         return os.getenv("LLM_CHEAP_MODEL") or default_model()
     return os.getenv("ANTHROPIC_CHEAP_MODEL", "claude-haiku-4-5-20251001")
 
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(min=2, max=20))
 def chat(system: str, user: str, max_tokens: int = 2000,
          model: Optional[str] = None) -> str:
-    """Single-turn chat. Pass model='cheap' to use Haiku for cost-sensitive tasks."""
+    """Single-turn text call. OpenCode never falls back to a direct API."""
     if model is None or model == "default":
         chosen = default_model()
     elif model == "cheap":
@@ -70,6 +62,14 @@ def chat(system: str, user: str, max_tokens: int = 2000,
     else:
         chosen = model
     provider = os.getenv("LLM_PROVIDER", "anthropic")
+    if provider == "opencode":
+        from agent.opencode_llm import chat as opencode_chat
+        return opencode_chat(system, user, max_tokens, chosen)
+    return _api_chat(system, user, max_tokens, chosen, provider)
+
+
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(min=2, max=20))
+def _api_chat(system: str, user: str, max_tokens: int, chosen: str, provider: str) -> str:
     if provider == "openai":
         base = os.getenv("LLM_BASE_URL", "").strip().rstrip("/")
         if not base:
@@ -92,7 +92,7 @@ def chat(system: str, user: str, max_tokens: int = 2000,
             raise ValueError("Endpoint returned empty or non-text content")
         return content.strip()
     if provider != "anthropic":
-        raise RuntimeError("LLM_PROVIDER must be openai or anthropic")
+        raise RuntimeError("LLM_PROVIDER must be opencode, openai or anthropic")
     resp = client().messages.create(
         model=chosen,
         max_tokens=max_tokens,

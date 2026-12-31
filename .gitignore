@@ -13,3 +13,4 @@ config.local.yaml
 data/learned_answers.json
 data/*.db*
 *.log
+.runtime/

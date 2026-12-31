@@ -19,6 +19,7 @@ import httpx
 from bs4 import BeautifulSoup
 from agent.models import Job, JobSource
 from agent.llm import chat
+from agent.opencode_llm import OpenCodeError
 
 log = logging.getLogger(__name__)
 
@@ -67,6 +68,8 @@ def fetch(urls: Iterable[str]) -> list[Job]:
                 user_msg = json.dumps({"page_url": url, "page_text": text, "links": links})
                 raw = chat(EXTRACTOR_SYSTEM, user_msg, max_tokens=2000)
                 data = json.loads(raw)
+            except OpenCodeError:
+                raise
             except Exception as e:
                 log.warning("Custom page fetch failed for %s: %s", url, e)
                 continue
