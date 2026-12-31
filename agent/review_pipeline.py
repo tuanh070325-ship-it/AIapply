@@ -58,7 +58,7 @@ def run(cfg: dict, no_model: bool = False, skip_company_scan: bool = False) -> P
             from agent.models import Job
             job = Job.model_validate(entry['job'])
             prior = connection.execute('SELECT status FROM applications WHERE job_id=?', (job.id,)).fetchone()
-            if prior and prior['status'] == ApplicationStatus.SUBMITTED.value:
+            if (prior and prior['status'] == ApplicationStatus.SUBMITTED.value) or job.raw.get('application_status') == 'submitted':
                 entry.update(status='already_submitted', reasons=['Tracker ghi đã gửi; không tạo lại đơn'])
                 continue
             db.upsert_job(connection, job)

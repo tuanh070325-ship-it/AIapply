@@ -15,7 +15,7 @@
       "source_kind": "employer",
       "internship": true,
       "role_track": "dev",
-      "application_status": "not_applied",
+      "application_status": "submitted",
       "gaps": [
         "Shopify/Hydrogen chưa có bằng chứng kinh nghiệm",
         "Tiếng Anh giao tiếp được ưu tiên; không tự quy đổi TOEIC sang IELTS",
@@ -23,7 +23,8 @@
       ],
       "reference_cv": "output/pdf/LeVanPhap_Weaverse_Software_Engineer_Intern.pdf",
       "cv_authoring": "source-backed manual draft, not model output",
-      "discovery_scope": "high-fit product employer, not an official top-100 ranking"
+      "discovery_scope": "high-fit product employer, not an official top-100 ranking",
+      "submission_evidence": "Confirmed browser success 2026-12-31; local tracker contains receipt"
     },
     {
       "id": "zinza-js-intern",
@@ -44,7 +45,9 @@
         "Xác nhận đợt tuyển còn nhận hồ sơ"
       ],
       "reference_cv": "output/pdf/LeVanPhap_Zinza_JavaScript_Intern.pdf",
-      "cv_authoring": "source-backed manual draft, not model output"
+      "cv_authoring": "source-backed manual draft, not model output",
+      "application_status": "waiting_human_captcha",
+      "candidate_monthly_hours_confirmed": 100
     },
     {
       "id": "vinfast-engineering-371",
@@ -227,6 +230,174 @@
       "source_kind": "employer",
       "internship": true,
       "role_track": "non_technical"
+    },
+    {
+      "id": "followup-a4a1fccee69e",
+      "company": "Bkav",
+      "title": "Frontend Intern React",
+      "url": "https://tuyendung.bkav.com/news/-/recruitment/1/19601/tuyen-thuc-tap-sinh-front-end-reactjs-reactnative-",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "expired",
+      "verified_on": "2026-12-31",
+      "description": "Needs verification before application",
+      "source_kind": "employer",
+      "gaps": [],
+      "research_status": "expired",
+      "deadline": "2026-06-20"
+    },
+    {
+      "id": "followup-4eed6f6a36c7",
+      "company": "EZ Labs",
+      "title": "Full-Stack Intern Python",
+      "url": "https://ez-labs.net/careers",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "Needs verification before application",
+      "source_kind": "employer",
+      "gaps": [
+        "Python chưa có bằng chứng trong CV",
+        "JD có lịch linh hoạt 3-4 buổi nhưng cần xác nhận khung giờ thực tế"
+      ],
+      "research_status": "hold"
+    },
+    {
+      "id": "followup-13041b5fc7f6",
+      "company": "VNG GreenNode",
+      "title": "AI Intern",
+      "url": "https://career.vng.com.vn/en/job-search/detail/6901-ai-intern-greennode",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "Needs verification before application",
+      "source_kind": "employer",
+      "gaps": [
+        "Lịch part-time chưa được xác nhận",
+        "Python và ML/DL/CV chưa có bằng chứng trong CV"
+      ],
+      "research_status": "hold"
+    },
+    {
+      "id": "followup-a0ea646c1226",
+      "company": "Hitachi",
+      "title": "AI-Driven Full Stack Intern R0148655",
+      "url": "https://careers.hitachi.com/ai-driven-full-stack-intern/job/R0148655",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "Onsite Ho Chi Minh City, not Hanoi",
+      "source_kind": "employer",
+      "gaps": [],
+      "research_status": "rejected_location"
+    },
+    {
+      "id": "followup-b79d203ed187",
+      "company": "Tokyo Tech Lab",
+      "title": "Unconfirmed internship lead",
+      "url": "https://tokyotechlab.com/vi/recruitment",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "Official current page lists junior/middle NodeJS full-time and Tester Intern, not Dev Intern part-time",
+      "source_kind": "employer",
+      "gaps": [],
+      "research_status": "no_matching_dev_intern_listing"
+    },
+    {
+      "id": "followup-1d6b7b0e29a8",
+      "company": "Coc Coc",
+      "title": "Unconfirmed internship lead",
+      "url": "https://vn.linkedin.com/jobs/view/intern-backend-engineer-at-c%E1%BB%91c-c%E1%BB%91c-4152810260",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "closed",
+      "verified_on": "2026-12-31",
+      "description": "Listing says no longer accepting applications",
+      "source_kind": "third_party",
+      "gaps": [],
+      "research_status": "closed"
+    },
+    {
+      "id": "followup-f85177520ccd",
+      "company": "VinFast",
+      "title": "Unconfirmed internship lead",
+      "url": "https://vinuni.edu.vn/wp-content/uploads/2025/04/Industry-Internship-Program_VinUniversity.pdf",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "AI IT manufacturing intern source has conflicting full-time arrangement/part-time allowance; Hanoi branch and current vacancy unconfirmed",
+      "source_kind": "employer",
+      "gaps": [],
+      "research_status": "hold"
+    },
+    {
+      "id": "followup-617d6320c343",
+      "company": "Sun Asterisk",
+      "title": "Fullstack Engineer Part Time",
+      "url": "https://sun-asterisk.vn/recruitment/fullstack-engineer-part-time-english-fluency/",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "Requires 4+ years; not internship",
+      "source_kind": "employer",
+      "gaps": [],
+      "research_status": "rejected_level"
+    },
+    {
+      "id": "followup-ef440037e4c0",
+      "company": "Coc Coc",
+      "title": "Intern C++ Developer",
+      "url": "https://careers.coccoc.com/jobs/intern-c-developer",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "Needs verification before application",
+      "source_kind": "employer",
+      "gaps": [
+        "C++11 skill not established",
+        "Part-time schedule not established"
+      ],
+      "research_status": "hold"
+    },
+    {
+      "id": "followup-ee88a58fd389",
+      "company": "AgileTech",
+      "title": "Frontend ReactJS Intern",
+      "url": "https://www.topcv.vn/viec-lam/thuc-tap-sinh-frontend-reactjs/1443348.html",
+      "location": "",
+      "employment_type": "unknown",
+      "vacancy_status": "expired",
+      "verified_on": "2026-12-31",
+      "description": "Live page explicitly says Hết hạn ứng tuyển; search freshness was not vacancy freshness",
+      "source_kind": "third_party",
+      "gaps": [],
+      "research_status": "expired",
+      "deadline": "2024-10-30"
+    },
+    {
+      "id": "panasonic-fullstack-followup",
+      "company": "Panasonic Vietnam",
+      "title": "Fullstack Intern",
+      "url": "https://glints.com/vn/opportunities/jobs/fullstack-intern/444caf8c-6984-4852-aa0f-835f97b1778b",
+      "location": "Hà Nội",
+      "employment_type": "full_time",
+      "vacancy_status": "unknown",
+      "verified_on": "2026-12-31",
+      "description": "AI-powered web applications and API integration; listing requires full-time availability. Aggregator part-time tags conflict with detailed requirements.",
+      "source_kind": "third_party",
+      "internship": true,
+      "role_track": "dev",
+      "gaps": [
+        "Requires final-year student or graduate; expected graduation 2028"
+      ]
     }
   ]
 }
