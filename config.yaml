@@ -28,7 +28,7 @@ profile:
   employment_preference: part-time
   availability_sessions_per_week: 5
   availability_hours_per_week: null
-  availability_hours_per_month: null
+  availability_hours_per_month: 100
   earliest_start_date: null
   desired_titles:
   - Developer
