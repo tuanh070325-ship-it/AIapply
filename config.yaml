@@ -1,0 +1,48 @@
+# Copy to config.local.yaml and enter your own verified information.
+profile:
+  name: ""
+  email: ""
+  phone: ""
+  location: ""
+  resume_path: "./data/resume.pdf"
+  desired_titles: []
+  exclude_titles: []
+  years_experience: 0
+filters:
+  remote_only: false
+  countries: []
+  min_fit_score: 0.6
+  max_yoe_required: 0
+  exclude_companies: []
+  must_include_keywords: []
+  exclude_keywords: []
+sources:
+  greenhouse:
+    enabled: true
+    company_tokens: []
+  lever:
+    enabled: true
+    company_slugs: []
+  ashby:
+    enabled: true
+    company_slugs: []
+  custom_pages:
+    enabled: true
+    urls: []
+  ycombinator:
+    enabled: false
+  indeed:
+    enabled: false
+  linkedin:
+    enabled: false
+applications:
+  max_per_run: 3
+  dry_run: true
+  require_human_approval: false
+  headless: true
+  randomize_delay_seconds: [10, 30]
+enrichment:
+  enabled: false
+notify:
+  slack: false
+  email_summary: false
