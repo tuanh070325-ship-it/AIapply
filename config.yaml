@@ -1,33 +1,86 @@
-# Copy to config.local.yaml and enter your own verified information.
+campaign:
+  name: Phap - Hanoi part-time Dev/AI internship
+  target_employers: 100
+  companies_file: campaign/companies.csv
+  facts_path: candidate/facts.yaml
+  report_path: reports/runs/latest.md
 profile:
-  name: ""
-  email: ""
-  phone: ""
-  location: ""
-  resume_path: "./data/resume.pdf"
-  desired_titles: []
-  exclude_titles: []
-  years_experience: 0
+  name: Lê Văn Pháp
+  first_name: Pháp
+  last_name: Lê
+  middle_name: Văn
+  email: phap.lv1106@gmail.com
+  phone: 0328673102
+  phone_country_code: '+84'
+  location: Hà Nội, Việt Nam
+  city: Hà Nội
+  country: Việt Nam
+  country_abbr: VN
+  resume_path: candidate/master_resume.md
+  portfolio: https://phaple-dev.github.io/
+  github: https://github.com/phaple-dev
+  linkedin: https://www.linkedin.com/in/ph%C3%A1p-l%C3%AA-v%C4%83n-302994412/
+  university: Đại học Thăng Long
+  major: Khoa học máy tính
+  education_start_year: 2024
+  graduation_year: 2028
+  years_experience: 1
+  employment_preference: part-time
+  availability_sessions_per_week: 5
+  availability_hours_per_week: null
+  availability_hours_per_month: null
+  earliest_start_date: null
+  desired_titles:
+  - Developer
+  - Software Engineer
+  - AI Engineer
+  - AI Integration
+  - Lập trình
+  exclude_titles:
+  - Senior
+  - Staff
+  - Principal
+  - Lead
+  - Manager
+  - Director
+  - Head of
+  enforce_source_claims: true
 filters:
   remote_only: false
-  countries: []
-  min_fit_score: 0.6
-  max_yoe_required: 0
-  exclude_companies: []
-  must_include_keywords: []
+  countries:
+  - Việt Nam
+  required_city: Hà Nội
+  require_internship: true
+  require_part_time: true
+  min_fit_score: 0.5
+  max_yoe_required: 1
+  exclude_companies:
+  - VNPT
+  - Viettel
+  exclusions_path: campaign/exclusions.yaml
   exclude_keywords: []
+  must_include_keywords: []
+  source_evidence_max_age_days: 7
 sources:
-  greenhouse:
+  curated:
     enabled: true
+    path: campaign/opportunities.json
+  company_watchlist:
+    enabled: true
+    path: campaign/companies.csv
+    max_pages_per_run: 5
+    max_links_per_page: 12
+  greenhouse:
+    enabled: false
     company_tokens: []
   lever:
-    enabled: true
+    enabled: false
     company_slugs: []
   ashby:
-    enabled: true
+    enabled: false
     company_slugs: []
   custom_pages:
-    enabled: true
+    enabled: false
     urls: []
   ycombinator:
     enabled: false
@@ -36,11 +89,15 @@ sources:
   linkedin:
     enabled: false
 applications:
-  max_per_run: 3
+  mode: review_only
+  allow_submit: false
   dry_run: true
-  require_human_approval: false
+  require_human_approval: true
   headless: true
-  randomize_delay_seconds: [10, 30]
+  max_per_run: 3
+  randomize_delay_seconds:
+  - 10
+  - 30
 enrichment:
   enabled: false
 notify:

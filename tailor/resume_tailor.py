@@ -19,6 +19,9 @@ def tailor(resume_text: str, profile: dict, job: Job, out_dir: Path) -> Path:
         f"Location: {job.location}\nDescription:\n{job.description[:6000]}"
     )
     md = chat(RESUME_TAILOR_SYSTEM, user_msg, max_tokens=4000)
+    if profile.get('enforce_source_claims'):
+        from tailor.claims_guard import validate
+        validate(md, resume_text)
     out_dir.mkdir(parents=True, exist_ok=True)
     safe_company = "".join(c for c in job.company if c.isalnum() or c in "-_") or "company"
     md_path = out_dir / f"resume_{safe_company}_{job.id}.md"

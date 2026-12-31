@@ -252,6 +252,10 @@ def _advance_job(c, job: Job, fit: FitScore, cfg: dict, profile: dict,
 
 def run(cfg_path: str = "config.yaml") -> None:
     cfg = load_config(cfg_path)
+    if cfg.get('applications', {}).get('mode') == 'review_only':
+        from agent.review_pipeline import run as review_run
+        review_run(cfg)
+        return
     profile = cfg["profile"]
     if not profile.get("name") or not profile.get("email") or not profile.get("desired_titles"):
         raise ValueError("Fill profile.name, profile.email and profile.desired_titles before running")

@@ -20,6 +20,9 @@ def write(resume_text: str, profile: dict, job: Job, out_dir: Path) -> Path:
         f"Write the cover letter body now."
     )
     body = chat(COVER_LETTER_SYSTEM, user_msg, max_tokens=1200)
+    if profile.get('enforce_source_claims'):
+        from tailor.claims_guard import validate
+        validate(body, resume_text)
     out_dir.mkdir(parents=True, exist_ok=True)
     safe_company = "".join(c for c in job.company if c.isalnum() or c in "-_") or "company"
     md_path = out_dir / f"cover_{safe_company}_{job.id}.md"

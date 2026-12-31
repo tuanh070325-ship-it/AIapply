@@ -1,0 +1,84 @@
+verified_on: '2026-12-31'
+verification_meaning: Faithful extraction of candidate-provided material; not an employment background check.
+sources:
+  cv_pdf:
+    name: Le-Van-Phap-TopCV.vn-220726.145034.pdf
+    location: Original supplied by candidate; retained locally, not published with birth date.
+  portfolio:
+    url: https://phaple-dev.github.io/
+    fetched_status: 200
+  user_preferences:
+    source: Candidate instructions in this conversation.
+identity:
+  name: Lê Văn Pháp
+  email: phap.lv1106@gmail.com
+  phone: '0328673102'
+  city: Hà Nội
+  public_contact_authorized: true
+  birth_date_publication: omitted
+education:
+  university: Đại học Thăng Long
+  major: Khoa học máy tính
+  start_year: 2024
+  expected_graduation_year: 2028
+  source: cv_pdf, portfolio
+career_goal:
+  roles: [Fullstack Developer Intern, Backend Developer Intern, Frontend Developer Intern, AI Integration Engineer Intern, AI Engineer Intern]
+  city: Hà Nội
+  arrangement: part-time
+  sessions_per_week: 5
+  session_length_hours: null
+  hours_per_month: null
+  start_date: null
+  note: Khoảng 5 buổi/tuần; không chuyển thành 5 ngày full-time hoặc tự suy ra số giờ.
+  excluded_employers:
+    VNPT: Candidate already applied; do not apply again.
+    Viettel: Candidate preference; do not rank or infer incapability.
+  priority_employer: VinFast
+  workflow: draft CV and report for review; never submit, upload, email or contact recruiters automatically.
+facts:
+  - id: education-tlu
+    text: Sinh viên Khoa học máy tính, Đại học Thăng Long, 2024-2028 dự kiến.
+    source: cv_pdf, portfolio
+  - id: arcanic-fullstack
+    text: ARCANIC, Fullstack Developer, 06/2025-08/2026; Next.js, TypeScript, Tailwind CSS, Node.js, NestJS, MySQL.
+    source: cv_pdf, portfolio
+  - id: arcanic-rag
+    text: Tích hợp AI Models, RAG, workflow n8n từ template; tham gia hệ thống học tập AI cho học sinh trung học Singapore.
+    source: cv_pdf, portfolio
+  - id: arcanic-production
+    text: Làm việc với RESTful APIs, Docker, Linux Server và tối ưu backend, dữ liệu, workflow trong môi trường production.
+    source: cv_pdf, portfolio
+  - id: chamvan-web
+    text: Chạm Vân, dự án 09/2025-11/2025; website thương mại điện tử, APIs sản phẩm/đơn hàng, Next.js, Node.js, MySQL.
+    source: cv_pdf, portfolio
+  - id: chamvan-ai
+    text: Tích hợp chatbot tư vấn và workflow n8n tạo/lên lịch nội dung truyền thông.
+    source: cv_pdf, portfolio
+  - id: threebow-web
+    text: 3BOW Digital, Web Developer, 12/2025-02/2026; Next.js, Node.js, MySQL, RESTful APIs, responsive UI.
+    source: cv_pdf, portfolio
+  - id: threebow-deploy
+    text: Triển khai và tối ưu website bằng Docker, Linux Server, Nginx.
+    source: cv_pdf, portfolio
+  - id: telegram-ai
+    text: Telegram Ads AI Bot, dự án cá nhân 03/2026-06/2026; OpenClaw và AI APIs cho nội dung và workflow SEO/ADS.
+    source: cv_pdf, portfolio
+  - id: english-reading
+    text: Đọc hiểu tài liệu kỹ thuật tiếng Anh.
+    source: cv_pdf, portfolio
+  - id: competition-participation
+    text: Tham gia AI Thực chiến 2026, Bảng 7; dùng như mục giới thiệu hoạt động, kèm portfolio.
+    source: portfolio, https://phaple-dev.github.io/ho-so.html
+not_established:
+  - GPA, điểm tiếng Anh có chứng nhận, ngày bắt đầu và lịch sáng/chiều cụ thể.
+  - Python, PyTorch, TensorFlow, LangChain, LlamaIndex, AWS, vector database sản phẩm cụ thể.
+  - Huấn luyện/fine-tuning model, Computer Vision, C/C++ hoặc embedded development.
+  - Số người dùng, phần trăm cải thiện, doanh thu, quy mô dữ liệu hoặc vai trò lãnh đạo.
+  - Chứng chỉ chuyên môn có đơn vị cấp; các mục chứng chỉ trong CV gốc chưa kèm bằng chứng.
+guardrails:
+  - Không đưa VNPT AI hoặc VPNT AI vào CV theo yêu cầu ứng viên.
+  - Không cộng dồn thời gian các công việc/dự án chồng nhau thành số năm kinh nghiệm.
+  - Không biến kỹ năng yêu cầu trong JD thành kỹ năng ứng viên đã có.
+  - Tên vị trí mục tiêu AI Engineer Intern không có nghĩa đã có nền tảng ML/DL được kiểm chứng.
+  - Không đưa ngày sinh, API key, tài khoản hay câu trả lời pháp lý chưa xác nhận vào bản công khai.

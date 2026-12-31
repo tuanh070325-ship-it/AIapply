@@ -21,7 +21,7 @@ def readiness(cfg: dict, root: Path = ROOT) -> list[str]:
     active = any(
         isinstance(source, dict) and source.get("enabled") and
         (name == "ycombinator" or any(source.get(key) for key in
-                                     ("company_tokens", "company_slugs", "urls", "queries")))
+                                     ("company_tokens", "company_slugs", "urls", "queries", "path")))
         for name, source in sources.items()
     )
     if not active:
@@ -53,11 +53,16 @@ def main(config: Path = ROOT / "config.local.yaml") -> int:
             return 0
 
         # Heavy browser/model imports only happen after readiness passes.
-        from agent.orchestrator import run
         from agent.opencode_llm import OpenCodeError
         logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
         try:
-            run(str(config))
+            if cfg.get('applications', {}).get('mode') == 'review_only':
+                from agent.review_pipeline import run as review_run
+                report = review_run(cfg)
+                print('AIapply: review report updated at ' + str(report.resolve()), flush=True)
+            else:
+                from agent.orchestrator import run
+                run(str(config))
         except OpenCodeError as exc:
             print(f"AIapply: model unavailable; waiting until the next scheduled run. {exc}", flush=True)
             return 75

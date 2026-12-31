@@ -43,11 +43,19 @@ def deploy(source=ROOT, target=INSTALL):
     target.chmod(0o700)
     same = source.resolve() == target.resolve()
     if not same:
-        for name in ('agent', 'apply', 'enrichment', 'notify', 'sources', 'storage', 'tailor', 'scripts'):
+        for name in ('agent', 'apply', 'enrichment', 'notify', 'sources', 'storage', 'tailor', 'scripts', 'candidate', 'campaign'):
+            if not (source / name).is_dir():
+                continue
             shutil.copytree(source / name, target / name, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         for name in ('main.py', 'requirements.txt', 'config.yaml', '.env', 'config.local.yaml'):
             shutil.copy2(source / name, target / name)
+        if (source / 'output/pdf').is_dir():
+            shutil.copytree(source / 'output/pdf', target / 'output/pdf', dirs_exist_ok=True)
+        for name in ('AGENTS.md', 'docs/AI_CONTEXT.md', 'docs/USER_GUIDE.md'):
+            if (source / name).is_file():
+                (target / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source / name, target / name)
         for name in ('.env', 'config.local.yaml'):
             (target / name).chmod(0o600)
         cfg = yaml.safe_load((source / 'config.local.yaml').read_text()) or {}

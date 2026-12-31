@@ -1,0 +1,11 @@
+employers:
+  - name: VNPT
+    reason: already_applied_by_candidate
+    details: Ứng viên đã ứng tuyển; chưa biết vị trí/ngày cụ thể. Không gửi lại bất kỳ đơn nào cho nhóm này.
+    aliases: [VNPT, VNPT IT, VNPT AI, VinaPhone, Tập đoàn Bưu chính Viễn thông Việt Nam]
+    domains: [vnpt.vn, vnpt.com.vn, vnptit.vn, vnpt.ai, vinaphone.com.vn]
+  - name: Viettel
+    reason: candidate_preference
+    details: Loại theo yêu cầu ứng viên; không diễn giải thành đánh giá năng lực.
+    aliases: [Viettel, Viettel Solutions, Viettel High Tech, Tập đoàn Công nghiệp Viễn thông Quân đội]
+    domains: [viettel.com.vn, viettel.vn, viettelai.vn, viettelhightech.vn]
